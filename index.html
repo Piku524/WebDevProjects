@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FocusFlow – Productivity Timer</title>
+  <meta name="description" content="A Pomodoro timer with task management to boost your productivity" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <meta name="theme-color" content="#9b5de5">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>FocusFlow</h1>
+      <div class="volume-container">
+        <span class="volume-icon">🔊</span>
+        <input type="range" id="volume-control" min="0" max="100" value="50" aria-label="Notification volume control" />
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Application sections">
+      <button class="tab-btn active" data-tab="timer" type="button" aria-current="page">
+        <span class="tab-icon">⏱️</span><span class="tab-text">Timer</span>
+      </button>
+      <button class="tab-btn" data-tab="tasks" type="button">
+        <span class="tab-icon">📝</span><span class="tab-text">Tasks</span>
+      </button>
+      <button class="tab-btn" data-tab="stats" type="button">
+        <span class="tab-icon">📊</span><span class="tab-text">Stats</span>
+      </button>
+    </nav>
+
+    <section id="timer" class="tab-content active">
+      <div class="timer-container">
+        <div id="session-type">Focus Time</div>
+        <div id="time-display">25:00</div>
+        <div class="timer-buttons">
+          <button id="start-pause" type="button" aria-pressed="false">
+            <span class="btn-icon">▶️</span><span class="btn-text">Start</span>
+          </button>
+          <button id="reset" type="button">
+            <span class="btn-icon">🔄</span><span class="btn-text">Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-container">
+        <div class="time-inputs">
+          <div class="input-group">
+            <label for="focus-time">Focus (min)</label>
+            <input type="number" id="focus-time" value="25" min="1" max="120" />
+          </div>
+          <div class="input-group">
+            <label for="break-time">Break (min)</label>
+            <input type="number" id="break-time" value="5" min="1" max="30" />
+          </div>
+        </div>
+        <button id="set-time" type="button">Apply Settings</button>
+      </div>
+
+      <div id="stats-display">
+        <div class="stat-item">
+          <span class="stat-label">Sessions:</span>
+          <span id="sessions-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Focus Time:</span>
+          <span id="focus-time-count" class="stat-value">0 min</span>
+        </div>
+      </div>
+
+      <div class="quote-container">
+        <div id="motivational-quote">"Stay focused and never give up!"</div>
+      </div>
+    </section>
+
+    <section id="tasks" class="tab-content">
+      <div class="tasks-container">
+        <div class="task-input-container">
+          <input type="text" id="new-task" placeholder="What needs to be done?" />
+          <button id="add-task" type="button">Add Task</button>
+        </div>
+        <ul id="task-list"></ul>
+      </div>
+    </section>
+
+    <section id="stats" class="tab-content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Today</h3>
+          <div class="stat-data">
+            <div class="stat-row"><span>Sessions:</span><span id="today-sessions" class="highlight">0</span></div>
+            <div class="stat-row"><span>Focus Time:</span><span id="today-focus" class="highlight">0 min</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>This Week</h3>
+          <div class="stat-data">
+            <div class="stat-row"><span>Sessions:</span><span id="week-sessions" class="highlight">0</span></div>
+            <div class="stat-row"><span>Focus Time:</span><span id="week-focus" class="highlight">0 hrs</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>All Time</h3>
+          <div class="stat-data">
+            <div class="stat-row"><span>Sessions:</span><span id="total-sessions" class="highlight">0</span></div>
+            <div class="stat-row"><span>Focus Time:</span><span id="total-focus" class="highlight">0 hrs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
